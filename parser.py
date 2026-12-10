@@ -10,6 +10,8 @@ _PADROES_COMANDO = (
     ("GOTO", re.compile(rf"^IF\s+({_VARIAVEL})\s*!=\s*0\s+GOTO\s+({_ROTULO})$", re.IGNORECASE)),
 )
 
+
+
 def _analisar_comando(codigo):
     """Retorna (opcode, variável, destino) ou None se a linha for inválida."""
     for op, padrao in _PADROES_COMANDO:
@@ -22,6 +24,7 @@ def _analisar_comando(codigo):
                 return op, primeiro, None
             return op, primeiro, segundo
     return None
+
 
 
 def parse_arquivo(caminho_arquivo):
