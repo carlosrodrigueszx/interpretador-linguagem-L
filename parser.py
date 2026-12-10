@@ -9,3 +9,16 @@ _PADROES_COMANDO = (
     ("NOP", re.compile(rf"^({_VARIAVEL})\s*(?:<-|←|=)\s*({_VARIAVEL})$")),
     ("GOTO", re.compile(rf"^IF\s+({_VARIAVEL})\s*!=\s*0\s+GOTO\s+({_ROTULO})$", re.IGNORECASE)),
 )
+
+
+def _analisar_comando(codigo):
+    for op, padrao in _PADROES_COMANDO:
+        resultado = padrao.fullmatch(codigo)
+        if resultado:
+            primeiro, segundo = resultado.groups()
+            if op in ("INCR", "DECR", "NOP"):
+                if primeiro != segundo:
+                    return None
+                return op, primeiro, None
+            return op, primeiro, segundo
+    return None
