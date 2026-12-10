@@ -22,3 +22,43 @@ def _analisar_comando(codigo):
                 return op, primeiro, None
             return op, primeiro, segundo
     return None
+
+
+def parse_arquivo(caminho_arquivo):
+    instrucoes = []
+    tabela_rotulos = {}
+
+    with open(caminho_arquivo, "r", encoding="utf-8") as arquivo:
+        numero_linha = 0
+        for linha in arquivo:
+            numero_linha += 1
+            codigo = linha.split("#", 1)[0].strip()
+            if not codigo:
+                continue
+
+            label = None
+            rotulo = _PREFIXO_ROTULADO.fullmatch(codigo)
+            if rotulo:
+                label, codigo = rotulo.groups()
+                codigo = codigo.strip()
+                if not codigo:
+                    raise SyntaxError(
+                        f"Erro na linha {numero_linha}: rótulo sem instrução"
+                    )
+            elif codigo.startswith("["):
+                raise SyntaxError(f"Erro na linha {numero_linha}: rótulo inválido")
+
+            instrucao = _analisar_comando(codigo)
+            if instrucao is None:
+                raise SyntaxError(f"Erro na linha {numero_linha}: comando inválido")
+
+            op, var, target = instrucao
+            indice = len(instrucoes)
+            instrucoes.append(
+                {"label": label, "op": op, "var": var, "target": target}
+            )
+
+            if label is not None and label not in tabela_rotulos:
+                tabela_rotulos[label] = indice
+
+    return instrucoes, tabela_rotulos
