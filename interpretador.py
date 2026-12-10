@@ -1,4 +1,4 @@
-def executar(instrucoes, tabela_rotulos, entradas, callback_passo=None):
+def executar(instrucoes, tabela_rotulos, entradas, ao_executar_passo=None):
     memoria = {"Y": 0}
 
     for i, val in enumerate(entradas, start=1):
@@ -23,9 +23,9 @@ def executar(instrucoes, tabela_rotulos, entradas, callback_passo=None):
             memoria[var] = max(0, val - 1)
         elif op == "GOTO":
             if val != 0:
-                pc = tabela_rotulos.get(inst["destino"], total)
+                pc = tabela_rotulos.get(inst["target"], total)
 
-        if callback_passo:
-            callback_passo(pc, memoria.copy())
+        if ao_executar_passo is not None:
+            ao_executar_passo(pc, memoria.copy())
 
     return memoria["Y"]
