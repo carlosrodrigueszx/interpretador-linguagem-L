@@ -27,5 +27,5 @@ def main():
         print(resultado)
 
 
-if name == "main":
+if __name__ == "__main__":
     main() 
